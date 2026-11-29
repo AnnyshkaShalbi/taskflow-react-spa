@@ -1,4 +1,3 @@
-/** «Анна Шалбуз» → «АШ» (не больше двух букв) */
 export const getInitials = (name: string) =>
   name
     .split(' ')

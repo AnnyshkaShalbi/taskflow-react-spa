@@ -20,8 +20,7 @@ export function getUserIdFromRequest(request: Request): string | null {
 }
 
 // Единый формат ошибок API: { message } + HTTP-статус
-export const unauthorized = () =>
-  HttpResponse.json({ message: 'Не авторизован' }, { status: 401 })
+export const unauthorized = () => HttpResponse.json({ message: 'Не авторизован' }, { status: 401 })
 
 export const forbidden = (message: string) => HttpResponse.json({ message }, { status: 403 })
 

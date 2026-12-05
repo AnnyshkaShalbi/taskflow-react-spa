@@ -2,28 +2,11 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus } from 'lucide-react'
-import {
-  createHabitSchema,
-  useCreateHabit,
-  type CreateHabitFormValues,
-} from '@/entities/habit'
+import { createHabitSchema, useCreateHabit, type CreateHabitFormValues } from '@/entities/habit'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/shared/ui/dialog'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/ui/form'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/shared/ui/dialog'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/ui/form'
 import { cn } from 'cn'
 
 const WEEK_DAYS = [
@@ -69,7 +52,7 @@ export function CreateHabitDialog({ triggerClassName }: CreateHabitDialogProps) 
     const newDays = currentDays.includes(dayValue)
       ? currentDays.filter((d) => d !== dayValue)
       : [...currentDays, dayValue].sort()
-    
+
     // Принудительно обновляем значение в форме и запускаем валидацию
     form.setValue('targetDays', newDays, { shouldValidate: true })
   }
@@ -131,10 +114,10 @@ export function CreateHabitDialog({ triggerClassName }: CreateHabitDialogProps) 
                           type="button" // Важно, чтобы не было отправки формы
                           onClick={() => toggleDay(day.value)}
                           className={cn(
-                            "w-9 h-9 rounded-full text-xs font-medium transition-colors",
+                            'w-9 h-9 rounded-full text-xs font-medium transition-colors',
                             isActive
-                              ? "bg-primary text-primary-foreground shadow-sm"
-                              : "bg-muted text-muted-foreground hover:bg-muted/80"
+                              ? 'bg-primary text-primary-foreground shadow-sm'
+                              : 'bg-muted text-muted-foreground hover:bg-muted/80',
                           )}
                         >
                           {day.label}

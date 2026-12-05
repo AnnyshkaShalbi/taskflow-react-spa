@@ -1,27 +1,15 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { 
-  createBoardSchema, 
-  useCreateBoard, 
+import {
+  createBoardSchema,
+  useCreateBoard,
   useBoardStore,
-  type CreateBoardInput 
+  type CreateBoardInput,
 } from '@/entities/board'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/shared/ui/dialog'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/ui/form'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/shared/ui/dialog'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/ui/form'
 
 type CreateBoardDialogProps = {
   open: boolean
@@ -46,7 +34,7 @@ export function CreateBoardDialog({ open, onOpenChange }: CreateBoardDialogProps
       onSuccess: (newBoard) => {
         form.reset()
         onOpenChange(false) // Закрываем через родителя
-        setActiveBoardId(newBoard.id) 
+        setActiveBoardId(newBoard.id)
       },
     })
   }

@@ -15,28 +15,9 @@ import {
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Textarea } from '@/shared/ui/textarea'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/shared/ui/dialog'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/shared/ui/select'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/ui/form'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/shared/ui/dialog'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/ui/form'
 import { getBoardMemberIds, useBoardStore, useBoards } from '@/entities/board'
 import { UserSelect, useUsers } from '@/entities/user'
 import { DateInput } from '@/shared/ui/date-input'
@@ -69,24 +50,24 @@ export function CreateTaskDialog({ triggerClassName }: CreateTaskDialogProps) {
   const form = useForm<CreateTaskInputValues, unknown, CreateTaskFormValues>({
     resolver: zodResolver(createTaskSchema),
     defaultValues: {
-        title: '',
-        description: '',
-        status: 'todo',
-        priority: 'medium',
-        boardId: activeBoardId,
-        tags: [],
+      title: '',
+      description: '',
+      status: 'todo',
+      priority: 'medium',
+      boardId: activeBoardId,
+      tags: [],
     },
   })
 
   const onSubmit = (values: CreateTaskFormValues) => {
     mutate(
-      { ...values, boardId: activeBoardId }, 
+      { ...values, boardId: activeBoardId },
       {
         onSuccess: () => {
           form.reset()
           setOpen(false)
         },
-      }
+      },
     )
   }
 
@@ -125,11 +106,7 @@ export function CreateTaskDialog({ triggerClassName }: CreateTaskDialogProps) {
                 <FormItem>
                   <FormLabel>Описание</FormLabel>
                   <FormControl>
-                    <Textarea
-                      placeholder="Детали задачи..."
-                      className="resize-none"
-                      {...field}
-                    />
+                    <Textarea placeholder="Детали задачи..." className="resize-none" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -205,7 +182,11 @@ export function CreateTaskDialog({ triggerClassName }: CreateTaskDialogProps) {
                   <FormItem>
                     <FormLabel>Исполнитель</FormLabel>
                     <FormControl>
-                      <UserSelect users={boardMembers} value={field.value} onChange={field.onChange} />
+                      <UserSelect
+                        users={boardMembers}
+                        value={field.value}
+                        onChange={field.onChange}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

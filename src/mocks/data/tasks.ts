@@ -73,13 +73,13 @@ export const mockTasks: Task[] = [
     id: 'task-4',
     title: 'Починить тёмную тему',
     description: 'При перезагрузке страницы тема сбрасывается на светлую',
-    status: 'done', 
+    status: 'done',
     priority: 'medium',
     boardId: 'board-1',
     assigneeId: 'user-1',
     tags: ['bug', 'ui'],
     createdAt: getDate(3),
-    updatedAt: getDate(1), 
+    updatedAt: getDate(1),
   },
   {
     id: 'task-5',
@@ -90,7 +90,7 @@ export const mockTasks: Task[] = [
     boardId: 'board-1',
     tags: ['docs'],
     createdAt: getDate(2),
-    updatedAt: getDate(0), 
+    updatedAt: getDate(0),
   },
   {
     id: 'task-6',
@@ -114,7 +114,7 @@ export const mockTasks: Task[] = [
     assigneeId: 'user-1',
     dueDate: getDay(1),
     tags: ['personal'],
-    createdAt: getDate(0), 
+    createdAt: getDate(0),
     updatedAt: getDate(0),
   },
 ]

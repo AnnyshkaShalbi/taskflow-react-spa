@@ -20,7 +20,12 @@ type KanbanCardProps = {
   onMove?: (status: TaskStatus) => void
 }
 
-export function KanbanCard({ task, isOverlay = false, isOverTab = false, onMove }: KanbanCardProps) {
+export function KanbanCard({
+  task,
+  isOverlay = false,
+  isOverTab = false,
+  onMove,
+}: KanbanCardProps) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: task.id,
     data: { task },
@@ -48,8 +53,13 @@ export function KanbanCard({ task, isOverlay = false, isOverTab = false, onMove 
       )}
     >
       <div className="flex items-start gap-2 pointer-events-none">
-        <p className="flex-1 min-w-0 wrap-break-word text-sm font-medium leading-tight">{task.title}</p>
-        <Badge variant="secondary" className={cn('text-[10px] px-1.5 py-0 shrink-0', priorityColors[task.priority])}>
+        <p className="flex-1 min-w-0 wrap-break-word text-sm font-medium leading-tight">
+          {task.title}
+        </p>
+        <Badge
+          variant="secondary"
+          className={cn('text-[10px] px-1.5 py-0 shrink-0', priorityColors[task.priority])}
+        >
           {task.priority}
         </Badge>
         {isOverlay ? (
@@ -63,8 +73,10 @@ export function KanbanCard({ task, isOverlay = false, isOverTab = false, onMove 
       </div>
       {task.tags.length > 0 && (
         <div className="flex flex-wrap gap-1 pointer-events-none">
-          {task.tags.map(tag => (
-            <span key={tag} className="text-[10px] text-muted-foreground">#{tag}</span>
+          {task.tags.map((tag) => (
+            <span key={tag} className="text-[10px] text-muted-foreground">
+              #{tag}
+            </span>
           ))}
         </div>
       )}

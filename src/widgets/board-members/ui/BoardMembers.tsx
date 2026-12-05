@@ -17,9 +17,9 @@ export function BoardMembers() {
 
   const isOwner = activeBoard.ownerId === currentUser?.id
   const memberIds = [activeBoard.ownerId, ...activeBoard.memberIds]
-  
+
   const members = memberIds
-    .map(id => allUsers.find(u => u.id === id))
+    .map((id) => allUsers.find((u) => u.id === id))
     .filter((u): u is NonNullable<typeof u> => !!u)
 
   return (
@@ -28,10 +28,13 @@ export function BoardMembers() {
         <Users className="h-3.5 w-3.5" />
         <span>Участники:</span>
       </div>
-      
+
       <div className="flex -space-x-2">
-        {members.map(member => (
-          <Avatar key={member.id} className="h-6 w-6 border-2 border-background shadow-sm hover:z-10 transition-transform hover:-translate-y-1">
+        {members.map((member) => (
+          <Avatar
+            key={member.id}
+            className="h-6 w-6 border-2 border-background shadow-sm hover:z-10 transition-transform hover:-translate-y-1"
+          >
             <AvatarFallback className="text-[10px] font-medium bg-primary/10 text-primary">
               {getInitials(member.name)}
             </AvatarFallback>

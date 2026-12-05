@@ -14,10 +14,10 @@ export const router = createBrowserRouter([
     element: <LoginPage />,
   },
   {
-    element: <ProtectedRoute />, 
+    element: <ProtectedRoute />,
     children: [
       {
-        element: <AppLayout />,  
+        element: <AppLayout />,
         children: [
           { path: '/', index: true, element: <DashboardPage /> },
           { path: 'board', element: <BoardPage /> },

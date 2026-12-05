@@ -7,16 +7,9 @@ export type {
 } from './model/types'
 export { applyTaskPatch } from './model/types'
 
-export { 
-  taskStatusSchema, 
-  taskPrioritySchema, 
-  createTaskSchema 
-} from './model/shema' 
+export { taskStatusSchema, taskPrioritySchema, createTaskSchema } from './model/shema'
 
-export type { 
-  CreateTaskFormValues, 
-  CreateTaskInputValues 
-} from './model/shema'
+export type { CreateTaskFormValues, CreateTaskInputValues } from './model/shema'
 
 export { TASK_STATUSES, taskStatusLabels, taskStatusColors } from './model/status'
 export { taskPriorityConfig } from './model/priority'

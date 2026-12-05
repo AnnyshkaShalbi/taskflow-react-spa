@@ -12,10 +12,10 @@ const DAY_LABELS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
 
 type WeekDay = {
   label: string
-  dayOfWeek: number   // 0-6, 0 = воскресенье (как в Date.getDay())
-  dateStr: string     // "YYYY-MM-DD"
+  dayOfWeek: number // 0-6, 0 = воскресенье (как в Date.getDay())
+  dateStr: string // "YYYY-MM-DD"
   isToday: boolean
-  isPast: boolean     // день уже прошёл (для отображения "пропущено")
+  isPast: boolean // день уже прошёл (для отображения "пропущено")
 }
 
 // Возвращает массив дней ТЕКУЩЕЙ недели (Пн → Вс)
@@ -34,7 +34,7 @@ function getCurrentWeekDays(): WeekDay[] {
     date.setDate(monday.getDate() + i)
 
     const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-    
+
     // Сравниваем «по дням», без учёта времени
     const isPast = dateStr < todayStr
 
@@ -50,7 +50,7 @@ function getCurrentWeekDays(): WeekDay[] {
 
 export function HabitCard({ habit }: { habit: Habit }) {
   const { mutate: toggleHabit, isPending } = useToggleHabit()
-  
+
   const todayStr = getTodayString()
   const isCompletedToday = habit.completedDates.includes(todayStr)
   const streak = calculateStreak(habit.completedDates)
@@ -66,9 +66,13 @@ export function HabitCard({ habit }: { habit: Habit }) {
       <CardHeader>
         <div className="flex items-start gap-2">
           <div className="flex-1 min-w-0 space-y-1">
-            <CardTitle className="wrap-break-word text-base sm:text-lg leading-snug">{habit.title}</CardTitle>
+            <CardTitle className="wrap-break-word text-base sm:text-lg leading-snug">
+              {habit.title}
+            </CardTitle>
             {habit.description && (
-              <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1">{habit.description}</p>
+              <p className="text-xs sm:text-sm text-muted-foreground line-clamp-1">
+                {habit.description}
+              </p>
             )}
           </div>
           {/* -mr/-mt: иконки-кнопки визуально выравниваем по краю карточки */}
@@ -87,7 +91,7 @@ export function HabitCard({ habit }: { habit: Habit }) {
           </div>
         </div>
       </CardHeader>
-      
+
       <CardContent className="flex-1 flex flex-col justify-end gap-3 sm:gap-4">
         {/* Дни текущей недели */}
         {/* px-1 / py-1.5 — место под ring-offset «сегодня» и точку-индикатор (Card обрезает overflow) */}
@@ -95,34 +99,36 @@ export function HabitCard({ habit }: { habit: Habit }) {
           {weekDays.map((day) => {
             const isTarget = habit.targetDays.includes(day.dayOfWeek)
             const isCompleted = habit.completedDates.includes(day.dateStr)
-            
+
             // Определяем стиль через приоритеты (порядок важен)
-            let styles = "text-muted-foreground/30" // по умолчанию — серый
+            let styles = 'text-muted-foreground/30' // по умолчанию — серый
             let tooltip = day.label
 
             if (isCompleted) {
-              styles = "bg-green-500 text-white shadow-sm"
+              styles = 'bg-green-500 text-white shadow-sm'
               tooltip = `${day.label} — выполнено ✓`
             } else if (day.isToday) {
-              styles = "bg-primary/20 text-primary ring-2 ring-primary/60 ring-offset-2 ring-offset-background"
+              styles =
+                'bg-primary/20 text-primary ring-2 ring-primary/60 ring-offset-2 ring-offset-background'
               tooltip = `${day.label} — сегодня, ещё не отмечено`
             } else if (isTarget && day.isPast) {
               // Прошёл целевой день, но не выполнен — показываем приглушённо
-              styles = "bg-orange-100 text-orange-600/70 dark:bg-orange-900/20 dark:text-orange-400/70"
+              styles =
+                'bg-orange-100 text-orange-600/70 dark:bg-orange-900/20 dark:text-orange-400/70'
               tooltip = `${day.label} — пропущено`
             } else if (isTarget) {
               // Будущий целевой день
-              styles = "bg-primary/10 text-primary"
+              styles = 'bg-primary/10 text-primary'
               tooltip = `${day.label} — запланировано`
             }
 
             return (
-              <div 
+              <div
                 key={day.dateStr}
                 title={tooltip}
                 className={cn(
-                  "relative w-7 h-7 flex items-center justify-center rounded-full text-[10px] font-medium transition-all",
-                  styles
+                  'relative w-7 h-7 flex items-center justify-center rounded-full text-[10px] font-medium transition-all',
+                  styles,
                 )}
               >
                 {day.label}
@@ -135,16 +141,16 @@ export function HabitCard({ habit }: { habit: Habit }) {
           })}
         </div>
 
-        <Button 
-          variant={isCompletedToday ? "default" : "outline"}
+        <Button
+          variant={isCompletedToday ? 'default' : 'outline'}
           className={cn(
-            "w-full transition-all duration-300",
-            isCompletedToday && "bg-green-600 hover:bg-green-700 text-white"
+            'w-full transition-all duration-300',
+            isCompletedToday && 'bg-green-600 hover:bg-green-700 text-white',
           )}
           onClick={handleToggle}
           disabled={isPending}
         >
-          <Check className={cn("mr-2 h-4 w-4", isCompletedToday ? "opacity-100" : "opacity-50")} />
+          <Check className={cn('mr-2 h-4 w-4', isCompletedToday ? 'opacity-100' : 'opacity-50')} />
           {isCompletedToday ? 'Выполнено сегодня' : 'Отметить на сегодня'}
         </Button>
       </CardContent>

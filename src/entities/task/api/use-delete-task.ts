@@ -18,7 +18,7 @@ export function useDeleteTask() {
 
       // Мгновенно убираем задачу из кэша (и из UI)
       queryClient.setQueriesData<Task[]>({ queryKey: ['tasks'] }, (old) =>
-        old?.filter((task) => task.id !== id)
+        old?.filter((task) => task.id !== id),
       )
 
       return { previousTasks }

@@ -11,12 +11,11 @@ export function DashboardStats() {
   // Считаем метрики
   const totalTasks = tasks.length
   const completedTasks = tasks.filter((t) => t.status === 'done').length
-  
+
   const totalHabits = habits.length
   // Находим максимальный стрик среди всех привычек
-  const maxStreak = habits.length > 0 
-    ? Math.max(...habits.map(h => calculateStreak(h.completedDates)))
-    : 0
+  const maxStreak =
+    habits.length > 0 ? Math.max(...habits.map((h) => calculateStreak(h.completedDates))) : 0
 
   const stats = [
     {

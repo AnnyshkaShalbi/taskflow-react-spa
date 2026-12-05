@@ -8,10 +8,10 @@ export function useTasks() {
   const activeBoardId = useBoardStore((s) => s.activeBoardId)
 
   return useQuery({
-    queryKey: ['tasks', activeBoardId], 
+    queryKey: ['tasks', activeBoardId],
     queryFn: async () => {
       const allTasks = await tasksApi.getAll(token!)
-      return allTasks.filter(t => t.boardId === activeBoardId)
+      return allTasks.filter((t) => t.boardId === activeBoardId)
     },
     enabled: !!token,
   })

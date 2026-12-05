@@ -7,8 +7,7 @@ export function useToggleHabit() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, date }: { id: string; date: string }) =>
-      habitsApi.toggle(id, date, token!),
+    mutationFn: ({ id, date }: { id: string; date: string }) => habitsApi.toggle(id, date, token!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['habits'] })
     },

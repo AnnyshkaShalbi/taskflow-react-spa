@@ -7,7 +7,7 @@ import {
   type DragEndEvent,
   type DragOverEvent,
   type DragStartEvent,
-  type DropAnimation
+  type DropAnimation,
 } from '@dnd-kit/core'
 import { TASK_STATUSES, useTasks, useUpdateTask } from '@/entities/task'
 import type { Task, TaskStatus } from '@/entities/task'
@@ -62,22 +62,26 @@ export function KanbanBoard() {
   useEffect(() => () => clearTimeout(scrollEndTimerRef.current), [])
 
   const boardTasks = useMemo(
-    () => (tasks ?? []).map(task =>
-      task.id in pendingMoves ? { ...task, status: pendingMoves[task.id] } : task,
-    ),
+    () =>
+      (tasks ?? []).map((task) =>
+        task.id in pendingMoves ? { ...task, status: pendingMoves[task.id] } : task,
+      ),
     [tasks, pendingMoves],
   )
 
   const tasksByStatus = useMemo(() => {
-    const groups = Object.fromEntries(TASK_STATUSES.map(s => [s, [] as Task[]])) as Record<TaskStatus, Task[]>
-    boardTasks.forEach(task => groups[task.status].push(task))
+    const groups = Object.fromEntries(TASK_STATUSES.map((s) => [s, [] as Task[]])) as Record<
+      TaskStatus,
+      Task[]
+    >
+    boardTasks.forEach((task) => groups[task.status].push(task))
     return groups
   }, [boardTasks])
 
   if (isLoading) {
     return (
       <div className={boardLayoutClass}>
-        {TASK_STATUSES.map(col => (
+        {TASK_STATUSES.map((col) => (
           <div key={col} className="w-[min(85vw,20rem)] shrink-0 space-y-2 xl:w-auto">
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-24 w-full" />
@@ -89,7 +93,7 @@ export function KanbanBoard() {
   }
 
   const settleMove = (taskId: string, status: TaskStatus) => {
-    setPendingMoves(prev => {
+    setPendingMoves((prev) => {
       if (prev[taskId] !== status) return prev
       const next = { ...prev }
       delete next[taskId]
@@ -101,7 +105,7 @@ export function KanbanBoard() {
   const moveTask = (task: Task, newStatus: TaskStatus) => {
     if (task.status === newStatus) return
 
-    setPendingMoves(prev => ({ ...prev, [task.id]: newStatus }))
+    setPendingMoves((prev) => ({ ...prev, [task.id]: newStatus }))
 
     updateTask({ id: task.id, input: { status: newStatus } })
       .catch(() => {}) // ошибка обработана откатом в useUpdateTask
@@ -198,7 +202,7 @@ export function KanbanBoard() {
   }
 
   const counts = Object.fromEntries(
-    TASK_STATUSES.map(s => [s, tasksByStatus[s].length]),
+    TASK_STATUSES.map((s) => [s, tasksByStatus[s].length]),
   ) as Record<TaskStatus, number>
 
   return (
@@ -226,14 +230,16 @@ export function KanbanBoard() {
           activeTask ? 'snap-none' : 'snap-x snap-mandatory',
         )}
       >
-        {TASK_STATUSES.map(status => (
+        {TASK_STATUSES.map((status) => (
           <KanbanColumn
             key={status}
             status={status}
             count={counts[status]}
-            columnRef={(el) => { columnRefs.current[status] = el }}
+            columnRef={(el) => {
+              columnRefs.current[status] = el
+            }}
           >
-            {tasksByStatus[status].map(task => (
+            {tasksByStatus[status].map((task) => (
               <KanbanCard
                 key={task.id}
                 task={task}
@@ -245,13 +251,10 @@ export function KanbanBoard() {
       </div>
 
       {createPortal(
-        <DragOverlay
-          style={{ zIndex: DRAG_OVERLAY_Z_INDEX }}
-          dropAnimation={dropAnimationConfig}
-        >
+        <DragOverlay style={{ zIndex: DRAG_OVERLAY_Z_INDEX }} dropAnimation={dropAnimationConfig}>
           {activeTask ? <KanbanCard task={activeTask} isOverlay isOverTab={isOverTab} /> : null}
         </DragOverlay>,
-        document.body
+        document.body,
       )}
     </DndContext>
   )

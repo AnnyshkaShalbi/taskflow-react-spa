@@ -1,6 +1,7 @@
 import type { Comment } from '@/entities/comment'
 
-const minutesAgo = (minutes: number): string => new Date(Date.now() - minutes * 60_000).toISOString()
+const minutesAgo = (minutes: number): string =>
+  new Date(Date.now() - minutes * 60_000).toISOString()
 
 // Стартовые комментарии: переписка разных пользователей — чтобы сразу было видно авторов и права
 export const mockComments: Comment[] = [

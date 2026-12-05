@@ -59,9 +59,7 @@ export function SettingsPage() {
           <div className={sectionClass}>
             <div>
               <h2 className={sectionTitleClass}>Внешний вид</h2>
-              <p className={sectionDescriptionClass}>
-                Настройте тему интерфейса под себя.
-              </p>
+              <p className={sectionDescriptionClass}>Настройте тему интерфейса под себя.</p>
             </div>
 
             {/* Переключатель темы компактный — даже на мобилке он в одной строке с текстом */}
@@ -85,12 +83,15 @@ export function SettingsPage() {
             </div>
 
             {/* Кнопка выхода крупная — на мобилке переносим её под текст, на всю ширину */}
-            <div className={cn(rowClass, 'flex-col sm:flex-row sm:items-center border-destructive/30 bg-destructive/5')}>
+            <div
+              className={cn(
+                rowClass,
+                'flex-col sm:flex-row sm:items-center border-destructive/30 bg-destructive/5',
+              )}
+            >
               <div>
                 <p className={rowTitleClass}>Выход из системы</p>
-                <p className={rowDescriptionClass}>
-                  Завершить текущую сессию на этом устройстве
-                </p>
+                <p className={rowDescriptionClass}>Завершить текущую сессию на этом устройстве</p>
               </div>
               <LogoutButton />
             </div>

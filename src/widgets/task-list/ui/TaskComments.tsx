@@ -63,7 +63,10 @@ export function TaskComments({ taskId }: TaskCommentsProps) {
             return (
               <li
                 key={comment.id}
-                className={cn('group flex gap-3 transition-opacity', comment.isPending && 'opacity-60')}
+                className={cn(
+                  'group flex gap-3 transition-opacity',
+                  comment.isPending && 'opacity-60',
+                )}
               >
                 <Avatar className="h-8 w-8 shrink-0">
                   <AvatarFallback

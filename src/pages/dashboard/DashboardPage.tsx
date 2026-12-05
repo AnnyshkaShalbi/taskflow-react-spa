@@ -25,7 +25,9 @@ export function DashboardPage() {
       <TaskActivityChart />
 
       <div>
-        <h2 className="text-lg sm:text-xl font-semibold tracking-tight mb-3 sm:mb-4">Последние задачи</h2>
+        <h2 className="text-lg sm:text-xl font-semibold tracking-tight mb-3 sm:mb-4">
+          Последние задачи
+        </h2>
         <TaskList />
       </div>
     </div>

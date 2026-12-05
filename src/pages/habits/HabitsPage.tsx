@@ -12,7 +12,7 @@ export function HabitsPage() {
             Отмечайте выполнение и следите за своими сериями (стриками).
           </p>
         </div>
-        
+
         <CreateHabitDialog triggerClassName="w-full sm:w-auto" />
       </div>
 

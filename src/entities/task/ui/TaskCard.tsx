@@ -57,9 +57,7 @@ export function TaskCard({ task, className, actions, onOpen }: TaskCardProps) {
 
       <CardContent className="flex-1 flex flex-col justify-end gap-3">
         {task.description && (
-          <p className="text-sm text-muted-foreground line-clamp-2">
-            {task.description}
-          </p>
+          <p className="text-sm text-muted-foreground line-clamp-2">{task.description}</p>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -69,8 +67,11 @@ export function TaskCard({ task, className, actions, onOpen }: TaskCardProps) {
 
           {task.tags.length > 0 && (
             <div className="flex gap-1 overflow-hidden">
-              {task.tags.slice(0, 2).map(tag => (
-                <span key={tag} className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+              {task.tags.slice(0, 2).map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded-full"
+                >
                   #{tag}
                 </span>
               ))}

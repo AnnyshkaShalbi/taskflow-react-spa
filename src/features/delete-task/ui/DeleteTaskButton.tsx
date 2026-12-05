@@ -22,12 +22,18 @@ export function DeleteTaskButton({ taskId }: DeleteTaskButtonProps) {
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" />
-      }>
+      <AlertDialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-destructive"
+          />
+        }
+      >
         <Trash2 className="h-4 w-4" />
       </AlertDialogTrigger>
-      
+
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Удалить задачу?</AlertDialogTitle>
@@ -35,12 +41,10 @@ export function DeleteTaskButton({ taskId }: DeleteTaskButtonProps) {
             Это действие нельзя отменить. Задача будет удалена навсегда.
           </AlertDialogDescription>
         </AlertDialogHeader>
-        
+
         <AlertDialogFooter>
-          <AlertDialogCancel render={<Button variant="outline" />}>
-            Отмена
-          </AlertDialogCancel>
-          <AlertDialogAction 
+          <AlertDialogCancel render={<Button variant="outline" />}>Отмена</AlertDialogCancel>
+          <AlertDialogAction
             render={<Button variant="destructive" />}
             onClick={() => mutate(taskId)}
             disabled={isPending}

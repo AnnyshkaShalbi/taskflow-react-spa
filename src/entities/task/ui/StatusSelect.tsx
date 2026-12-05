@@ -1,10 +1,4 @@
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/shared/ui/select'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/shared/ui/select'
 import { useUpdateTask } from '../api/use-update-task'
 import type { Task, TaskStatus } from '../model/types'
 import { TASK_STATUSES, taskStatusLabels } from '../model/status'
@@ -17,10 +11,10 @@ export function StatusSelect({ task }: StatusSelectProps) {
   const { mutate, isPending } = useUpdateTask()
 
   const handleStatusChange = (newStatus: TaskStatus | null) => {
-    if (!newStatus) return 
+    if (!newStatus) return
     mutate({
-        id: task.id,
-        input: { status: newStatus },
+      id: task.id,
+      input: { status: newStatus },
     })
   }
 

@@ -4,14 +4,7 @@ import { useIsMutating } from '@tanstack/react-query'
 import { loginSchema, type LoginFormValues, useLogin, LOGIN_MUTATION_KEY } from '@/entities/user'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/ui/form'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/ui/form'
 import { ApiError } from '@/shared/api/http'
 
 // 40px на мобилке — удобно попадать пальцем (базовые h-8 = 32px маловаты), 36px с sm
@@ -46,10 +39,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        className="space-y-4 w-full"
-      >
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 w-full">
         <FormField
           control={form.control}
           name="email"
@@ -92,7 +82,9 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         />
 
         {apiError && (
-          <p role="alert" className="text-sm text-destructive">{apiError}</p>
+          <p role="alert" className="text-sm text-destructive">
+            {apiError}
+          </p>
         )}
 
         <Button type="submit" className={`w-full ${fieldClass}`} disabled={isAnyLoginPending}>

@@ -73,7 +73,9 @@ export function AddCommentForm({ taskId, onAdded }: AddCommentFormProps) {
         {/* Подсказка про сочетание клавиш — только там, где есть клавиатура */}
         <span className="pointer-coarse:invisible">Ctrl + Enter — отправить</span>
         {showCounter && (
-          <span className={cn('tabular-nums', text.length > COMMENT_MAX_LENGTH && 'text-destructive')}>
+          <span
+            className={cn('tabular-nums', text.length > COMMENT_MAX_LENGTH && 'text-destructive')}
+          >
             {text.length}/{COMMENT_MAX_LENGTH}
           </span>
         )}

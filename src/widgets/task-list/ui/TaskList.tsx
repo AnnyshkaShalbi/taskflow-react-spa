@@ -53,7 +53,9 @@ export function TaskList() {
         </div>
         <div>
           <p className="font-medium">Нет задач</p>
-          <p className="text-sm text-muted-foreground">Создайте первую задачу, чтобы начать работу</p>
+          <p className="text-sm text-muted-foreground">
+            Создайте первую задачу, чтобы начать работу
+          </p>
         </div>
       </div>
     )
@@ -72,10 +74,7 @@ export function TaskList() {
         ))}
       </div>
 
-      <TaskDetailsDialog
-        task={openTask}
-        onOpenChange={(open) => !open && setOpenTaskId(null)}
-      />
+      <TaskDetailsDialog task={openTask} onOpenChange={(open) => !open && setOpenTaskId(null)} />
     </>
   )
 }

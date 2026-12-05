@@ -20,23 +20,25 @@ export type DemoAccount = {
  * Единственный источник демо-аккаунтов: отсюда берут данные и MSW (проверка пароля),
  * и страница входа (быстрый вход). Описания соответствуют стартовым данным моков.
  */
-export const DEMO_ACCOUNTS: DemoAccount[] = __DEMO_MODE__ ? [
-  {
-    email: 'anna@taskflow.dev',
-    password: 'password123',
-    name: 'Анна Шалбуз',
-    description: 'Создатель большинства досок',
-  },
-  {
-    email: 'ivan@taskflow.dev',
-    password: 'password123',
-    name: 'Иван Петров',
-    description: 'Своя доска + участник досок Анны',
-  },
-  {
-    email: 'maria@taskflow.dev',
-    password: 'password123',
-    name: 'Мария Сидорова',
-    description: 'Участник общей доски «Работа»',
-  },
-] : []
+export const DEMO_ACCOUNTS: DemoAccount[] = __DEMO_MODE__
+  ? [
+      {
+        email: 'anna@taskflow.dev',
+        password: 'password123',
+        name: 'Анна Шалбуз',
+        description: 'Создатель большинства досок',
+      },
+      {
+        email: 'ivan@taskflow.dev',
+        password: 'password123',
+        name: 'Иван Петров',
+        description: 'Своя доска + участник досок Анны',
+      },
+      {
+        email: 'maria@taskflow.dev',
+        password: 'password123',
+        name: 'Мария Сидорова',
+        description: 'Участник общей доски «Работа»',
+      },
+    ]
+  : []

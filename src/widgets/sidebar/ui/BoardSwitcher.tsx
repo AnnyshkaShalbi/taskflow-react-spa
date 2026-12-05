@@ -31,7 +31,7 @@ export function BoardSwitcher() {
 
   const { data: boards = [] } = useBoards()
   const currentUser = useAuthStore((s) => s.user)
-  
+
   const activeBoardId = useBoardStore((s) => s.activeBoardId)
   const setActiveBoardId = useBoardStore((s) => s.setActiveBoardId)
   const { mutate: deleteBoard } = useDeleteBoard()
@@ -43,7 +43,7 @@ export function BoardSwitcher() {
     e.stopPropagation()
     deleteBoard(id)
     if (id === activeBoardId && boards.length > 1) {
-      const nextBoard = boards.find(b => b.id !== id)
+      const nextBoard = boards.find((b) => b.id !== id)
       if (nextBoard) setActiveBoardId(nextBoard.id)
     }
   }
@@ -51,22 +51,20 @@ export function BoardSwitcher() {
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger render={
-          <Button variant="outline" className="w-full justify-between" />
-        }>
+        <DropdownMenuTrigger
+          render={<Button variant="outline" className="w-full justify-between" />}
+        >
           <div className="flex items-center gap-2 truncate">
-            <span className="font-semibold truncate">
-              {activeBoard?.title || 'Выберите доску'}
-            </span>
+            <span className="font-semibold truncate">{activeBoard?.title || 'Выберите доску'}</span>
           </div>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </DropdownMenuTrigger>
-        
+
         <DropdownMenuContent className="w-56" align="start">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Мои доски</DropdownMenuLabel>
             <DropdownMenuSeparator />
-            
+
             {boards.map((board) => {
               const isOwner = board.ownerId === currentUser?.id
 
@@ -80,7 +78,7 @@ export function BoardSwitcher() {
                     {board.id === activeBoardId && <Check className="h-4 w-4 shrink-0" />}
                     <span>{board.title}</span>
                   </div>
-                  
+
                   <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                     <div onClick={(e) => e.stopPropagation()}>
                       <ShareBoardDialog board={board} />
@@ -88,12 +86,14 @@ export function BoardSwitcher() {
 
                     {isOwner && boards.length > 1 && (
                       <AlertDialog>
-                        <AlertDialogTrigger render={
-                          <button 
-                            className="p-1 hover:text-destructive transition-colors text-muted-foreground"
-                            onClick={(e) => e.stopPropagation()}
-                          />
-                        }>
+                        <AlertDialogTrigger
+                          render={
+                            <button
+                              className="p-1 hover:text-destructive transition-colors text-muted-foreground"
+                              onClick={(e) => e.stopPropagation()}
+                            />
+                          }
+                        >
                           <Trash2 className="h-3.5 w-3.5" />
                         </AlertDialogTrigger>
                         <AlertDialogContent onClick={(e) => e.stopPropagation()}>
@@ -104,8 +104,10 @@ export function BoardSwitcher() {
                             </AlertDialogDescription>
                           </AlertDialogHeader>
                           <AlertDialogFooter>
-                            <AlertDialogCancel render={<Button variant="outline" />}>Отмена</AlertDialogCancel>
-                            <AlertDialogAction 
+                            <AlertDialogCancel render={<Button variant="outline" />}>
+                              Отмена
+                            </AlertDialogCancel>
+                            <AlertDialogAction
                               render={<Button variant="destructive" />}
                               onClick={(e) => handleDelete(board.id, e)}
                             >
@@ -122,15 +124,14 @@ export function BoardSwitcher() {
           </DropdownMenuGroup>
 
           <DropdownMenuSeparator />
-          
-          <DropdownMenuItem 
+
+          <DropdownMenuItem
             onClick={() => setIsCreateOpen(true)}
             className="cursor-pointer text-primary font-medium"
           >
             <Plus className="mr-2 h-4 w-4" />
             Создать доску
           </DropdownMenuItem>
-          
         </DropdownMenuContent>
       </DropdownMenu>
 

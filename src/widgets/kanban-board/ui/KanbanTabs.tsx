@@ -86,7 +86,9 @@ function KanbanTab({ status, count, isActive, isDragging, onSelect }: KanbanTabP
         isOver && 'scale-105 border-solid border-primary bg-primary/10 text-foreground',
       )}
     >
-      <span className={cn('hidden sm:block h-2 w-2 shrink-0 rounded-full', taskStatusColors[status])} />
+      <span
+        className={cn('hidden sm:block h-2 w-2 shrink-0 rounded-full', taskStatusColors[status])}
+      />
       <span className="truncate">{taskStatusLabels[status]}</span>
       <span
         className={cn(

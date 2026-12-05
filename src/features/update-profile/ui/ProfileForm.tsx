@@ -1,16 +1,14 @@
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useAuthStore, useUpdateProfile, updateProfileSchema, type UpdateProfileFormValues } from '@/entities/user'
+import {
+  useAuthStore,
+  useUpdateProfile,
+  updateProfileSchema,
+  type UpdateProfileFormValues,
+} from '@/entities/user'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/shared/ui/form'
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/shared/ui/form'
 import { Loader2 } from 'lucide-react'
 
 export function ProfileForm() {
@@ -51,9 +49,7 @@ export function ProfileForm() {
             Email
           </label>
           <Input value={user?.email || ''} disabled />
-          <p className="text-xs text-muted-foreground">
-            Email нельзя изменить в демо-версии.
-          </p>
+          <p className="text-xs text-muted-foreground">Email нельзя изменить в демо-версии.</p>
         </div>
 
         {/* На мобилке — на всю ширину, как остальные основные кнопки (создать, выйти) */}

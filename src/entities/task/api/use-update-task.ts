@@ -22,9 +22,7 @@ export function useUpdateTask() {
 
       // Обновляем кэш руками (мгновенно меняем UI)
       queryClient.setQueriesData<Task[]>({ queryKey: ['tasks'] }, (old) =>
-        old?.map((task) =>
-          task.id === id ? applyTaskPatch(task, input) : task,
-        ),
+        old?.map((task) => (task.id === id ? applyTaskPatch(task, input) : task)),
       )
 
       // Возвращаем старые данные контексту

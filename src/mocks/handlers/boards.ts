@@ -91,7 +91,10 @@ export const boardHandlers = [
 
     // Каскад: доска → её задачи → комментарии к этим задачам
     const removedTaskIds = new Set(
-      db.tasks.getAll().filter((t) => t.boardId === board.id).map((t) => t.id),
+      db.tasks
+        .getAll()
+        .filter((t) => t.boardId === board.id)
+        .map((t) => t.id),
     )
     db.boards.saveAll(db.boards.getAll().filter((b) => b.id !== board.id))
     db.tasks.saveAll(db.tasks.getAll().filter((t) => !removedTaskIds.has(t.id)))
@@ -107,7 +110,8 @@ export const boardHandlers = [
 
     const board = findBoard(String(params.id))
     if (!board || !isBoardMember(board, userId)) return notFound('Доска не найдена')
-    if (!isBoardOwner(board, userId)) return forbidden('Приглашать участников может только владелец доски')
+    if (!isBoardOwner(board, userId))
+      return forbidden('Приглашать участников может только владелец доски')
 
     const { email } = (await request.json()) as { email: string }
     const invitee = db.users.getAll().find((u) => u.email === email)
@@ -127,7 +131,8 @@ export const boardHandlers = [
 
     const board = findBoard(String(params.id))
     if (!board || !isBoardMember(board, userId)) return notFound('Доска не найдена')
-    if (!isBoardOwner(board, userId)) return forbidden('Удалять участников может только владелец доски')
+    if (!isBoardOwner(board, userId))
+      return forbidden('Удалять участников может только владелец доски')
 
     const memberId = String(params.memberId)
     return HttpResponse.json(

@@ -8,7 +8,7 @@ export function useUpdateHabit() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, input }: { id: string; input: Partial<CreateHabitInput> }) => 
+    mutationFn: ({ id, input }: { id: string; input: Partial<CreateHabitInput> }) =>
       habitsApi.update(id, input, token!),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['habits'] })

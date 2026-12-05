@@ -81,7 +81,9 @@ export function DemoLogin({ onSuccess }: DemoLoginProps) {
       </ul>
 
       {apiError && (
-        <p role="alert" className="text-sm text-destructive">{apiError}</p>
+        <p role="alert" className="text-sm text-destructive">
+          {apiError}
+        </p>
       )}
     </section>
   )

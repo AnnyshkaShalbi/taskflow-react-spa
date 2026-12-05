@@ -23,7 +23,9 @@ export type CreateTaskInput = Pick<Task, 'title' | 'status' | 'priority' | 'boar
 }
 
 // null у необязательных полей = «очистить» (undefined при JSON.stringify просто выпадает из запроса)
-export type UpdateTaskInput = Partial<Omit<Task, 'id' | 'createdAt' | 'updatedAt' | 'assigneeId' | 'dueDate'>> & {
+export type UpdateTaskInput = Partial<
+  Omit<Task, 'id' | 'createdAt' | 'updatedAt' | 'assigneeId' | 'dueDate'>
+> & {
   assigneeId?: ID | null
   dueDate?: string | null
 }

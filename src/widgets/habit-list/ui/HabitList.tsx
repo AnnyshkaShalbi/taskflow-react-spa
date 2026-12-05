@@ -17,7 +17,9 @@ export function HabitList() {
             <Skeleton className="h-6 w-1/2" />
             <Skeleton className="h-4 w-3/4" />
             <div className="flex gap-2 justify-between">
-              {Array.from({ length: 7 }).map((_, j) => <Skeleton key={j} className="h-7 w-7 rounded-full" />)}
+              {Array.from({ length: 7 }).map((_, j) => (
+                <Skeleton key={j} className="h-7 w-7 rounded-full" />
+              ))}
             </div>
             <Skeleton className="h-10 w-full" />
           </div>
@@ -37,7 +39,9 @@ export function HabitList() {
           <ClipboardCheck className="h-8 w-8 text-muted-foreground" />
         </div>
         <p className="font-medium">У вас пока нет привычек</p>
-        <p className="text-sm text-muted-foreground">Создайте первую привычку, чтобы начать отслеживать прогресс</p>
+        <p className="text-sm text-muted-foreground">
+          Создайте первую привычку, чтобы начать отслеживать прогресс
+        </p>
       </div>
     )
   }

@@ -23,14 +23,15 @@ export function ManageMembersDialog({ board }: { board: Board }) {
   const { mutate: invite } = useInviteMember()
   const { mutate: remove } = useRemoveMember()
 
-  const filteredUsers = allUsers.filter(user => 
-    user.name.toLowerCase().includes(search.toLowerCase()) || 
-    user.email.toLowerCase().includes(search.toLowerCase())
+  const filteredUsers = allUsers.filter(
+    (user) =>
+      user.name.toLowerCase().includes(search.toLowerCase()) ||
+      user.email.toLowerCase().includes(search.toLowerCase()),
   )
 
-  const nonOwnerFiltered = filteredUsers.filter(u => u.id !== board.ownerId)
-  const isAllSelected = nonOwnerFiltered.length > 0 && 
-    nonOwnerFiltered.every(u => board.memberIds.includes(u.id))
+  const nonOwnerFiltered = filteredUsers.filter((u) => u.id !== board.ownerId)
+  const isAllSelected =
+    nonOwnerFiltered.length > 0 && nonOwnerFiltered.every((u) => board.memberIds.includes(u.id))
 
   const handleToggleMember = (userId: string, email: string, isCurrentlyMember: boolean) => {
     if (userId === board.ownerId) return
@@ -43,13 +44,13 @@ export function ManageMembersDialog({ board }: { board: Board }) {
 
   const handleSelectAll = () => {
     if (isAllSelected) {
-      nonOwnerFiltered.forEach(u => {
+      nonOwnerFiltered.forEach((u) => {
         if (board.memberIds.includes(u.id)) {
           remove({ boardId: board.id, userId: u.id })
         }
       })
     } else {
-      nonOwnerFiltered.forEach(u => {
+      nonOwnerFiltered.forEach((u) => {
         if (!board.memberIds.includes(u.id)) {
           invite({ boardId: board.id, email: u.email })
         }
@@ -59,18 +60,22 @@ export function ManageMembersDialog({ board }: { board: Board }) {
 
   return (
     <Dialog>
-      <DialogTrigger render={
-        <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full border shadow-sm bg-background hover:bg-muted" />
-      }>
+      <DialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 rounded-full border shadow-sm bg-background hover:bg-muted"
+          />
+        }
+      >
         <Settings2 className="h-4 w-4" />
       </DialogTrigger>
-      
+
       <DialogContent className="sm:max-w-106.25">
         <DialogHeader>
           <DialogTitle>Управление участниками</DialogTitle>
-          <DialogDescription>
-            Выберите, кто имеет доступ к доске «{board.title}».
-          </DialogDescription>
+          <DialogDescription>Выберите, кто имеет доступ к доске «{board.title}».</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
@@ -87,13 +92,16 @@ export function ManageMembersDialog({ board }: { board: Board }) {
 
           <div className="flex items-center justify-between px-2 py-2 border-b">
             <div className="flex items-center gap-2">
-              <Checkbox 
+              <Checkbox
                 id="select-all"
                 checked={isAllSelected}
                 onCheckedChange={handleSelectAll}
                 disabled={nonOwnerFiltered.length === 0}
               />
-              <label htmlFor="select-all" className="text-sm font-medium cursor-pointer select-none">
+              <label
+                htmlFor="select-all"
+                className="text-sm font-medium cursor-pointer select-none"
+              >
                 Выбрать всех {search && '(найденных)'}
               </label>
             </div>
@@ -108,36 +116,43 @@ export function ManageMembersDialog({ board }: { board: Board }) {
                 <p className="text-sm text-muted-foreground">Пользователи не найдены</p>
               </div>
             ) : (
-              filteredUsers.map(user => {
+              filteredUsers.map((user) => {
                 const isOwner = user.id === board.ownerId
                 const isMember = board.memberIds.includes(user.id)
                 const isChecked = isOwner || isMember
 
                 return (
-                  <div 
-                    key={user.id} 
+                  <div
+                    key={user.id}
                     className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50 cursor-pointer transition-colors"
                     onClick={() => handleToggleMember(user.id, user.email, isMember)}
                   >
                     <div className="flex items-center gap-3">
                       <Avatar className="h-8 w-8">
-                        <AvatarFallback className={isOwner ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground"}>
+                        <AvatarFallback
+                          className={
+                            isOwner
+                              ? 'bg-primary/20 text-primary'
+                              : 'bg-muted text-muted-foreground'
+                          }
+                        >
                           {getInitials(user.name)}
                         </AvatarFallback>
                       </Avatar>
                       <div>
                         <p className="text-sm font-medium">
-                          {user.name} {isOwner && <span className="text-xs text-muted-foreground font-normal">(Владелец)</span>}
+                          {user.name}{' '}
+                          {isOwner && (
+                            <span className="text-xs text-muted-foreground font-normal">
+                              (Владелец)
+                            </span>
+                          )}
                         </p>
                         <p className="text-xs text-muted-foreground">{user.email}</p>
                       </div>
                     </div>
-                    
-                    <Checkbox 
-                      checked={isChecked}
-                      disabled={isOwner}
-                      onCheckedChange={() => {}}
-                    />
+
+                    <Checkbox checked={isChecked} disabled={isOwner} onCheckedChange={() => {}} />
                   </div>
                 )
               })

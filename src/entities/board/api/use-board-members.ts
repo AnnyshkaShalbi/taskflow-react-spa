@@ -8,7 +8,7 @@ export function useInviteMember() {
   const queryClient = useQueryClient()
 
   return useMutation<Board, ApiError, { boardId: string; email: string }>({
-    mutationFn: ({ boardId, email }) => 
+    mutationFn: ({ boardId, email }) =>
       http<Board>(`/boards/${boardId}/members`, {
         method: 'POST',
         body: JSON.stringify({ email }),
@@ -25,7 +25,7 @@ export function useRemoveMember() {
   const queryClient = useQueryClient()
 
   return useMutation<Board, ApiError, { boardId: string; userId: string }>({
-    mutationFn: ({ boardId, userId }) => 
+    mutationFn: ({ boardId, userId }) =>
       http<Board>(`/boards/${boardId}/members/${userId}`, {
         method: 'DELETE',
         token: token!,

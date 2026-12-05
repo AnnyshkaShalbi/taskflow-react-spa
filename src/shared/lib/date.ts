@@ -13,10 +13,10 @@ export function calculateStreak(completedDates: string[]): number {
 
   // Сортируем даты по убыванию (от новых к старым)
   const sortedDates = [...completedDates].sort().reverse()
-  
+
   const today = new Date()
   const todayStr = getTodayString()
-  
+
   // Вчерашняя дата
   const yesterday = new Date(today)
   yesterday.setDate(yesterday.getDate() - 1)
@@ -34,7 +34,7 @@ export function calculateStreak(completedDates: string[]): number {
   // Идем назад по дням и считаем непрерывную цепочку
   while (true) {
     const dateStr = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}-${String(currentDate.getDate()).padStart(2, '0')}`
-    
+
     if (completedDates.includes(dateStr)) {
       streak++
       currentDate.setDate(currentDate.getDate() - 1)
@@ -50,19 +50,19 @@ export function calculateStreak(completedDates: string[]): number {
 export function getLast7Days(): { dateStr: string; label: string }[] {
   const days = []
   const today = new Date()
-  
+
   for (let i = 6; i >= 0; i--) {
     const d = new Date(today)
     d.setDate(d.getDate() - i)
-    
+
     const year = d.getFullYear()
     const month = String(d.getMonth() + 1).padStart(2, '0')
     const day = String(d.getDate()).padStart(2, '0')
     const dateStr = `${year}-${month}-${day}`
-    
+
     // Красивая метка для оси X (например, "12 окт")
     const label = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })
-    
+
     days.push({ dateStr, label })
   }
   return days

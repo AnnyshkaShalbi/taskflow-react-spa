@@ -18,9 +18,15 @@ export function DeleteHabitButton({ habitId }: { habitId: string }) {
 
   return (
     <AlertDialog>
-      <AlertDialogTrigger render={
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-destructive" />
-      }>
+      <AlertDialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-destructive"
+          />
+        }
+      >
         <Trash2 className="h-4 w-4" />
       </AlertDialogTrigger>
       <AlertDialogContent>
@@ -32,7 +38,7 @@ export function DeleteHabitButton({ habitId }: { habitId: string }) {
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel render={<Button variant="outline" />}>Отмена</AlertDialogCancel>
-          <AlertDialogAction 
+          <AlertDialogAction
             render={<Button variant="destructive" />}
             onClick={() => mutate(habitId)}
             disabled={isPending}

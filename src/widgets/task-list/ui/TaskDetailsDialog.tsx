@@ -117,7 +117,11 @@ function TaskDetails({ task }: { task: Task }) {
             />
           </DetailItem>
 
-          <DetailItem icon={<CalendarClock />} label={isOverdue ? 'Срок · просрочено' : 'Срок'} danger={isOverdue}>
+          <DetailItem
+            icon={<CalendarClock />}
+            label={isOverdue ? 'Срок · просрочено' : 'Срок'}
+            danger={isOverdue}
+          >
             <DateInput
               value={task.dueDate}
               onChange={setDueDate}
@@ -137,7 +141,9 @@ function TaskDetails({ task }: { task: Task }) {
 
         {/* Описание */}
         <section className="space-y-2">
-          <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Описание</h3>
+          <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Описание
+          </h3>
           {task.description ? (
             // pre-wrap — сохраняем переносы строк, которые пользователь ввёл в textarea
             <DialogDescription className="whitespace-pre-wrap wrap-break-word text-sm leading-relaxed text-foreground">
@@ -153,10 +159,15 @@ function TaskDetails({ task }: { task: Task }) {
         {/* Теги */}
         {task.tags.length > 0 && (
           <section className="space-y-2">
-            <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Теги</h3>
+            <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              Теги
+            </h3>
             <ul className="flex flex-wrap gap-1.5">
               {task.tags.map((tag) => (
-                <li key={tag} className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground">
+                <li
+                  key={tag}
+                  className="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
+                >
                   #{tag}
                 </li>
               ))}

@@ -21,40 +21,49 @@ type ShareBoardDialogProps = {
   board: Board
 }
 
-
 export function ShareBoardDialog({ board }: ShareBoardDialogProps) {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
-  
-  const currentUser = useAuthStore(s => s.user)
+
+  const currentUser = useAuthStore((s) => s.user)
   const { data: allUsers = [] } = useUsers()
   const { mutate: invite, isPending: isInviting } = useInviteMember()
   const { mutate: remove } = useRemoveMember()
 
   const isOwner = board.ownerId === currentUser?.id
 
-  const handleInvite = (e: FormEvent) => { // <-- Убрали React.
+  const handleInvite = (e: FormEvent) => {
+    // <-- Убрали React.
     e.preventDefault()
     setError('')
     if (!email) return
 
-    invite({ boardId: board.id, email }, {
-      onSuccess: () => setEmail(''),
-      // Исправление: указываем тип ApiError вместо any
-      onError: (err: ApiError) => {
-        setError(err.message || 'Ошибка при приглашении')
-      }
-    })
+    invite(
+      { boardId: board.id, email },
+      {
+        onSuccess: () => setEmail(''),
+        // Исправление: указываем тип ApiError вместо any
+        onError: (err: ApiError) => {
+          setError(err.message || 'Ошибка при приглашении')
+        },
+      },
+    )
   }
 
   return (
     <Dialog>
-      <DialogTrigger render={
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-primary" />
-      }>
+      <DialogTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-primary"
+          />
+        }
+      >
         <Users className="h-4 w-4" />
       </DialogTrigger>
-      
+
       <DialogContent className="sm:max-w-106.25">
         <DialogHeader>
           <DialogTitle>Доступ к доске «{board.title}»</DialogTitle>
@@ -80,7 +89,11 @@ export function ShareBoardDialog({ board }: ShareBoardDialogProps) {
                   {isInviting ? '...' : 'Пригласить'}
                 </Button>
               </form>
-              {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+              {error && (
+                <p role="alert" className="text-sm text-destructive">
+                  {error}
+                </p>
+              )}
             </>
           ) : (
             <p className="rounded-md bg-muted/40 p-3 text-sm text-muted-foreground">
@@ -90,9 +103,9 @@ export function ShareBoardDialog({ board }: ShareBoardDialogProps) {
 
           <div className="space-y-2 mt-4">
             <h4 className="text-sm font-medium text-muted-foreground">Участники:</h4>
-            
+
             {(() => {
-              const owner = allUsers.find(u => u.id === board.ownerId)
+              const owner = allUsers.find((u) => u.id === board.ownerId)
               return (
                 <div className="flex items-center justify-between p-2 rounded-md bg-muted/20">
                   <div className="flex items-center gap-3">
@@ -110,12 +123,15 @@ export function ShareBoardDialog({ board }: ShareBoardDialogProps) {
               )
             })()}
 
-            {board.memberIds.map(memberId => {
-              const member = allUsers.find(u => u.id === memberId)
+            {board.memberIds.map((memberId) => {
+              const member = allUsers.find((u) => u.id === memberId)
               if (!member) return null
 
               return (
-                <div key={memberId} className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50 group">
+                <div
+                  key={memberId}
+                  className="flex items-center justify-between p-2 rounded-md hover:bg-muted/50 group"
+                >
                   <div className="flex items-center gap-3">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback className="bg-muted text-muted-foreground">
@@ -128,8 +144,8 @@ export function ShareBoardDialog({ board }: ShareBoardDialogProps) {
                     </div>
                   </div>
                   {isOwner && (
-                    <Button 
-                      variant="ghost" 
+                    <Button
+                      variant="ghost"
                       size="icon"
                       className="opacity-0 group-hover:opacity-100 text-destructive hover:text-destructive hover:bg-destructive/10"
                       onClick={() => remove({ boardId: board.id, userId: memberId })}

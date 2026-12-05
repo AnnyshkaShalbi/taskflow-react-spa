@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
-import { 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip, 
-  ResponsiveContainer 
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
 } from 'recharts'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/shared/ui/card'
 import { useTasks } from '@/entities/task'
@@ -15,7 +15,7 @@ import { cn } from 'cn'
 
 export function TaskActivityChart() {
   const { data: tasks = [] } = useTasks()
-  
+
   // Стейт для управления видимостью линий
   const [visibleSeries, setVisibleSeries] = useState({
     created: true,
@@ -27,7 +27,7 @@ export function TaskActivityChart() {
     return last7Days.map(({ dateStr, label }) => {
       const created = tasks.filter((t) => t.createdAt.startsWith(dateStr)).length
       const completed = tasks.filter(
-        (t) => t.status === 'done' && t.updatedAt.startsWith(dateStr)
+        (t) => t.status === 'done' && t.updatedAt.startsWith(dateStr),
       ).length
       return {
         name: label,
@@ -66,55 +66,55 @@ export function TaskActivityChart() {
               </defs>
 
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
-              
-              <XAxis 
-                dataKey="name" 
-                axisLine={false} 
-                tickLine={false} 
+
+              <XAxis
+                dataKey="name"
+                axisLine={false}
+                tickLine={false}
                 // Используем var() без hsl() для поддержки тем
-                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }} 
+                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
                 dy={10}
               />
-              <YAxis 
-                axisLine={false} 
-                tickLine={false} 
-                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }} 
+              <YAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{ fill: 'var(--muted-foreground)', fontSize: 12 }}
                 allowDecimals={false}
               />
-              
-              <Tooltip 
+
+              <Tooltip
                 cursor={{ stroke: 'var(--border)', strokeWidth: 1, strokeDasharray: '4 4' }}
-                contentStyle={{ 
-                  backgroundColor: 'var(--background)', 
+                contentStyle={{
+                  backgroundColor: 'var(--background)',
                   borderColor: 'var(--border)',
                   borderRadius: '12px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-                  padding: '12px'
+                  padding: '12px',
                 }}
                 itemStyle={{ color: 'var(--foreground)', fontWeight: 500 }}
               />
 
               {visibleSeries.created && (
-                <Area 
-                  type="monotone" 
-                  dataKey="Создано" 
-                  stroke="#A78BFA" 
+                <Area
+                  type="monotone"
+                  dataKey="Создано"
+                  stroke="#A78BFA"
                   strokeWidth={3}
-                  fillOpacity={1} 
-                  fill="url(#colorCreated)" 
+                  fillOpacity={1}
+                  fill="url(#colorCreated)"
                   dot={{ r: 4, fill: '#A78BFA', strokeWidth: 0 }}
                   activeDot={{ r: 6, strokeWidth: 0 }}
                 />
               )}
-              
+
               {visibleSeries.completed && (
-                <Area 
-                  type="monotone" 
-                  dataKey="Выполнено" 
-                  stroke="#34D399" 
+                <Area
+                  type="monotone"
+                  dataKey="Выполнено"
+                  stroke="#34D399"
                   strokeWidth={3}
-                  fillOpacity={1} 
-                  fill="url(#colorCompleted)" 
+                  fillOpacity={1}
+                  fill="url(#colorCompleted)"
                   dot={{ r: 4, fill: '#34D399', strokeWidth: 0 }}
                   activeDot={{ r: 6, strokeWidth: 0 }}
                 />
@@ -125,24 +125,24 @@ export function TaskActivityChart() {
 
         {/* Кастомная интерактивная легенда */}
         <div className="flex justify-center gap-4 sm:gap-6 mt-3 sm:mt-4 text-xs sm:text-sm font-medium">
-          <button 
+          <button
             type="button"
             onClick={() => toggleSeries('created')}
             className={cn(
-              "flex items-center gap-2 transition-opacity hover:opacity-80",
-              !visibleSeries.created && "opacity-40 line-through"
+              'flex items-center gap-2 transition-opacity hover:opacity-80',
+              !visibleSeries.created && 'opacity-40 line-through',
             )}
           >
             <div className="w-3 h-3 rounded-full bg-[#A78BFA]" />
             <span>Создано</span>
           </button>
-          
-          <button 
+
+          <button
             type="button"
             onClick={() => toggleSeries('completed')}
             className={cn(
-              "flex items-center gap-2 transition-opacity hover:opacity-80",
-              !visibleSeries.completed && "opacity-40 line-through"
+              'flex items-center gap-2 transition-opacity hover:opacity-80',
+              !visibleSeries.completed && 'opacity-40 line-through',
             )}
           >
             <div className="w-3 h-3 rounded-full bg-[#34D399]" />

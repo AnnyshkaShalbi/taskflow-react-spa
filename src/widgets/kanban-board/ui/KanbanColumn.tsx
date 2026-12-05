@@ -27,7 +27,7 @@ export function KanbanColumn({ status, count, children, columnRef }: KanbanColum
         'flex flex-col bg-muted/30 rounded-xl border border-dashed transition-colors',
         // < xl: колонка в горизонтальной ленте со снапом; xl+: ячейка сетки
         'w-[min(85vw,20rem)] shrink-0 snap-start min-h-72 sm:min-h-96 xl:w-auto xl:min-h-125',
-        isOver && 'bg-primary/5 border-primary/50 ring-2 ring-primary/20' // Подсветка при наведении
+        isOver && 'bg-primary/5 border-primary/50 ring-2 ring-primary/20', // Подсветка при наведении
       )}
     >
       <div className="flex items-center justify-between p-3 sm:p-4 border-b bg-background rounded-t-xl pointer-events-none">
